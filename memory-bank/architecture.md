@@ -59,8 +59,75 @@
 
 ---
 
-## 6. 修订记录
+## 6. Monorepo 目录与文件职责（随实施更新）
+
+### 6.1 仓库根目录
+
+| 路径 | 作用 |
+|------|------|
+| `package.json` | 根脚本：`dev` / `dev:web` / `dev:api` / `build` / `lint` / `typecheck`；不发布 npm |
+| `pnpm-workspace.yaml` | 声明 `apps/*`、`packages/*` 为 pnpm workspace 成员 |
+| `pnpm-lock.yaml` | 锁定全仓库依赖版本 |
+| `.gitignore` | 忽略 `node_modules`、`.env`、`dist`、`*.db` 等 |
+| `memory-bank/` | 产品与设计文档、进度、架构笔记（非运行时代码） |
+
+### 6.2 memory-bank/
+
+| 文件 | 作用 |
+|------|------|
+| `design-document.md` | 产品需求与 API/数据模型冻结说明 |
+| `tech-stack.md` | 技术选型（Vue、Express、SQLite、axios、pino 等） |
+| `implementation-plan.md` | 分步实施指令与验收标准 |
+| `progress.md` | 每步完成情况，供后续开发者接续 |
+| `architecture.md` | 本文件：架构决策 + 目录/文件职责 |
+
+### 6.3 packages/shared（`@ai-interview/shared`）
+
+**职责**：前后端共享的 **类型与 Zod Schema 单一数据源**，避免 API 契约漂移。
+
+| 路径 | 作用 |
+|------|------|
+| `package.json` | 包名、`exports` 指向 `dist/`、`zod` 依赖 |
+| `tsconfig.json` | 编译到 `dist/`，生成 `.d.ts` |
+| `src/constants.ts` | `INTERVIEW_QUESTION_COUNT = 5` |
+| `src/enums.ts` | `InterviewMode`、`UserLevel`、`QuestionType` 的 Zod 枚举与类型 |
+| `src/schemas/score-result.ts` | `ScoreResultSchema`（评分 + 追问①文案 `followup`） |
+| `src/schemas/interview.ts` | `CreateInterviewSchema`（创建面试 `{ mode }`） |
+| `src/schemas/api-error.ts` | `ApiErrorSchema`（统一错误体） |
+| `src/index.ts` | 对外 barrel 导出 |
+| `dist/` | 构建产物（gitignore），供 Node 运行时 `import` |
+
+**消费方式**：
+- **api**：校验请求体、解析 AI 评分 JSON
+- **web**：类型提示、可选的前端校验
+
+开发期 `apps/*/tsconfig` 通过 `paths` 指向 `packages/shared/src`，`typecheck` 无需先 build；发布/运行前需 `pnpm --filter @ai-interview/shared build`。
+
+### 6.4 apps/api（`@ai-interview/api`）— Step 1.1 占位，1.3 起实现
+
+| 路径 | 作用 |
+|------|------|
+| `package.json` | 依赖 `workspace:*` 的 `@ai-interview/shared` |
+| `tsconfig.json` | API 包 TypeScript 配置 + shared 路径映射 |
+| `src/check-shared.ts` | Step 1.2 导入验证（无业务逻辑） |
+
+后续将新增：`src/index.ts`（Express 入口）、`logger/`、`middleware/`、`routes/`、`services/`、`db/`。
+
+### 6.5 apps/web（`@ai-interview/web`）— Step 1.1 占位，1.5 起实现
+
+| 路径 | 作用 |
+|------|------|
+| `package.json` | 依赖 `@ai-interview/shared` |
+| `tsconfig.json` | Web 包 TS 配置 + shared 路径映射 |
+| `src/check-shared.ts` | Step 1.2 导入验证 |
+
+后续将新增：Vite 配置、`src/api/`（axios）、`stores/`、`views/`、`composables/useSSE.ts` 等。
+
+---
+
+## 7. 修订记录
 
 | 日期 | 说明 |
 |------|------|
 | 2026-05-20 | 初始：拍板集 5 条 + 追问状态机 |
+| 2026-05-20 | §6：Step 1.1 Monorepo + Step 1.2 shared 包目录说明 |

@@ -4,9 +4,15 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "node -e \"console.log('@ai-interview/web: dev placeholder')\"",
-    "build": "node -e \"console.log('@ai-interview/web: build placeholder')\"",
+    "dev": "node -e \"console.log('@ai-interview/web: dev placeholder — Step 1.5')\"",
+    "build": "node -e \"console.log('@ai-interview/web: build placeholder — Step 1.5')\"",
     "lint": "node -e \"process.exit(0)\"",
-    "typecheck": "node -e \"process.exit(0)\""
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@ai-interview/shared": "workspace:*"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.3"
   }
 }

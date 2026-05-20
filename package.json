@@ -7,7 +7,7 @@
     "dev": "pnpm -r --parallel dev",
     "dev:web": "pnpm --filter @ai-interview/web dev",
     "dev:api": "pnpm --filter @ai-interview/api dev",
-    "build": "pnpm -r build",
+    "build": "pnpm --filter @ai-interview/shared build && pnpm -r --filter \"!@ai-interview/shared\" build",
     "lint": "pnpm -r lint",
     "typecheck": "pnpm -r typecheck"
   },

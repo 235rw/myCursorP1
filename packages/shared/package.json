@@ -3,10 +3,22 @@
   "version": "0.0.0",
   "private": true,
   "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
   "scripts": {
-    "dev": "node -e \"console.log('@ai-interview/shared: dev placeholder')\"",
-    "build": "node -e \"console.log('@ai-interview/shared: build placeholder')\"",
+    "dev": "pnpm run build --watch",
+    "build": "tsc",
     "lint": "node -e \"process.exit(0)\"",
-    "typecheck": "node -e \"process.exit(0)\""
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.3"
   }
 }
