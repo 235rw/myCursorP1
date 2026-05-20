@@ -1,0 +1,17 @@
+{
+  "name": "ai-interview-copilot",
+  "private": true,
+  "version": "0.0.0",
+  "description": "AI Interview Copilot — MVP monorepo",
+  "scripts": {
+    "dev": "pnpm -r --parallel dev",
+    "dev:web": "pnpm --filter @ai-interview/web dev",
+    "dev:api": "pnpm --filter @ai-interview/api dev",
+    "build": "pnpm -r build",
+    "lint": "pnpm -r lint",
+    "typecheck": "pnpm -r typecheck"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "name": "@ai-interview/api",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node -e \"console.log('@ai-interview/api: dev placeholder')\"",
+    "build": "node -e \"console.log('@ai-interview/api: build placeholder')\"",
+    "lint": "node -e \"process.exit(0)\"",
+    "typecheck": "node -e \"process.exit(0)\""
+  }
+}
